@@ -142,8 +142,8 @@ export function HomeShowcase() {
               className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/75 bg-ink/[0.06] shadow-[0_14px_38px_-22px_rgba(109,40,217,0.3)] backdrop-blur-md"
             >
               {[
-                { label: "Projets graphiques", value: "30+" },
-                { label: "Sites web en ligne", value: "09" },
+                { label: "Projets graphiques", value: "40+" },
+                { label: "Sites web en ligne", value: String(WEB_PROJECTS.length) },
                 { label: "Délai moyen print", value: "48h" },
                 { label: "Années d'expérience", value: "2+" },
               ].map((stat) => (

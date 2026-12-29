@@ -187,7 +187,7 @@ export default function ProjetsPage() {
             kicker="AI Web Creation"
             title="Sites web"
             accent="en ligne."
-            subtitle="9 plateformes web livrées et accessibles directement en ligne."
+            subtitle={`${WEB_PROJECTS.length} plateformes web livrées et accessibles directement en ligne.`}
           />
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
