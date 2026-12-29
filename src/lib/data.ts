@@ -557,6 +557,7 @@ export interface WebProject {
   category: string;
   url: string;
   accent: string;
+  previewImage: string;
   summary: string;
   features: string[];
 }
@@ -569,6 +570,7 @@ export const WEB_PROJECTS: WebProject[] = [
     category: "Site web · Restauration",
     url: "https://afri-mets-v01.vercel.app/",
     accent: "from-[#8b46f6] via-[#a76cf9] to-[#dfd0ff]",
+    previewImage: "/assets/sites/afri-mets.png",
     summary:
       "Site complet du restaurant Afri'Mets : cuisine africaine contemporaine, carte en ligne, réservation et commande.",
     features: [
@@ -587,6 +589,7 @@ export const WEB_PROJECTS: WebProject[] = [
     category: "Site web · Maison capillaire",
     url: "https://elyssea-v01-kfl1.vercel.app/",
     accent: "from-[#7c3aed] via-[#b07df9] to-[#efe7ff]",
+    previewImage: "/assets/sites/elyssea.png",
     summary:
       "Maison capillaire premium : perruques naturelles et semi-naturelles, pose, personnalisation, entretien et conseils sur mesure.",
     features: [
@@ -604,6 +607,7 @@ export const WEB_PROJECTS: WebProject[] = [
     category: "Site web · Fitness",
     url: "https://ganme-gym-v01-klf1.vercel.app/",
     accent: "from-[#5b21b6] via-[#8b46f6] to-[#d6bcff]",
+    previewImage: "/assets/sites/ganme-gym.png",
     summary:
       "Site premium pour une salle de fitness : hero « Plus fort. Chaque jour. », disciplines, coaching et immersion dans la salle.",
     features: [
@@ -621,6 +625,7 @@ export const WEB_PROJECTS: WebProject[] = [
     category: "Site web · Ingénierie énergétique",
     url: "https://solvea-v01-kfl1.vercel.app/",
     accent: "from-[#6d28d9] via-[#9f67fa] to-[#e9ddff]",
+    previewImage: "/assets/sites/solvea.png",
     summary:
       "Bureau d'étude et d'ingénierie énergétique : audit, solaire photovoltaïque, stockage, systèmes hybrides et pompage solaire.",
     features: [
@@ -638,6 +643,7 @@ export const WEB_PROJECTS: WebProject[] = [
     category: "Site e-commerce · Pâtisserie",
     url: "https://dou-pati-v01.vercel.app/",
     accent: "from-[#9333ea] via-[#c084fc] to-[#f3e8ff]",
+    previewImage: "/assets/sites/dou-pati.png",
     summary:
       "Pâtisserie artisanale à Cotonou : boutique en ligne, gâteau personnalisé et douceurs pour vos moments.",
     features: [
@@ -655,6 +661,7 @@ export const WEB_PROJECTS: WebProject[] = [
     category: "Boutique mode",
     url: "https://kamikazeshop-kfl1-v01.vercel.app/",
     accent: "from-[#4c1d95] via-[#7c3aed] to-[#cbb0ff]",
+    previewImage: "/assets/sites/kamikazeshop.png",
     summary:
       "Boutique de mode contemporaine : pièces fortes et faciles à porter, trois lignes de collections et suivi de commande.",
     features: [
@@ -666,45 +673,13 @@ export const WEB_PROJECTS: WebProject[] = [
     ],
   },
   {
-    id: "gbebj",
-    index: "07",
-    title: "GBEBJ",
-    category: "Site web · Organisation",
-    url: "https://gbebj-v01.vercel.app/",
-    accent: "from-[#7c3aed] via-[#a855f7] to-[#e9d5ff]",
-    summary:
-      "Site pour le GBEBJ : présentation, actualités et services, pensé pour informer et fédérer.",
-    features: [
-      "Présentation de l'organisation",
-      "Section actualités",
-      "Présentation des services",
-      "Formulaire de contact",
-      "Design responsive et moderne",
-    ],
-  },
-  {
-    id: "site-vitrine-dp",
-    index: "08",
-    title: "Site vitrine DP",
-    category: "Site vitrine",
-    url: "https://site-vitrine-dp-devminds4-0.vercel.app/",
-    accent: "from-[#6366f1] via-[#8b5cf6] to-[#e0e7ff]",
-    summary:
-      "Site vitrine professionnel : présentation des services, atouts et contact direct.",
-    features: [
-      "Présentation des services",
-      "Atouts et valeurs du cabinet",
-      "Bloc de contact direct",
-      "Design sobre et professionnel",
-    ],
-  },
-  {
     id: "gabf-v1",
-    index: "09",
+    index: "07",
     title: "GABF GRAPHIKA v1",
     category: "Portfolio",
     url: "https://gabf-portfolio-v01-kfl1.vercel.app/",
     accent: "from-[#7e22ce] via-[#a855f7] to-[#f3e8ff]",
+    previewImage: "/assets/sites/gabf-v1.png",
     summary:
       "Première version du portfolio officiel du studio : graphisme, sites web, services et grille tarifaire 2026.",
     features: [
@@ -716,11 +691,12 @@ export const WEB_PROJECTS: WebProject[] = [
   },
   {
     id: "jeb27-ensbba",
-    index: "10",
+    index: "08",
     title: "JEB27 — ENSBBA",
     category: "Site web · Événementiel",
     url: "https://jeb27-ensbba-kfl1.vercel.app/",
     accent: "from-[#5b21b6] via-[#8b46f6] to-[#e9d5ff]",
+    previewImage: "/assets/sites/jeb27-ensbba.png",
     summary:
       "Site officiel conçu pour l'événement JEB27 de l'ENSBBA : présentation, programme et informations pratiques.",
     features: [
@@ -732,11 +708,12 @@ export const WEB_PROJECTS: WebProject[] = [
   },
   {
     id: "gala-confraternite-stim",
-    index: "11",
+    index: "09",
     title: "Gala de la Confraternité STIM",
     category: "Site web · Gala & événement",
     url: "https://gala-confraternite-stim.vercel.app/",
     accent: "from-[#6d28d9] via-[#a46bf9] to-[#f1e9ff]",
+    previewImage: "/assets/sites/gala-stim.png",
     summary:
       "Site événementiel pour le Gala de la Confraternité STIM : ambiance prestige, programme et accès billetterie / infos.",
     features: [

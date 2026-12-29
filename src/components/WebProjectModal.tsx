@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Globe, X } from "lucide-react";
 import { useEffect } from "react";
@@ -46,26 +47,37 @@ export function WebProjectModal({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl overflow-hidden rounded-3xl border border-ink/10 bg-surface shadow-2xl"
           >
-            {/* Bandeau dégradé lavande */}
-            <div
-              className={`relative bg-gradient-to-br ${project.accent} p-6 text-white`}
-            >
+            {/* Capture réelle du site en en-tête */}
+            <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-ink/[0.08] bg-wash">
+              <Image
+                src={project.previewImage}
+                alt={`Aperçu de ${project.title}`}
+                fill
+                sizes="(max-width: 640px) 95vw, 576px"
+                className="object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent"
+              />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer"
-                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors hover:bg-white/35"
+                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink/55 text-white backdrop-blur-sm transition-colors hover:bg-violet"
               >
                 <X className="h-4 w-4" />
               </button>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em] backdrop-blur-sm">
-                <Globe className="h-3 w-3" />
-                En ligne · {project.index}
-              </span>
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-                {project.title}
-              </h3>
-              <p className="mt-1 text-sm text-white/90">{project.category}</p>
+              <div className="absolute right-5 bottom-4 left-5 text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.12em] backdrop-blur-md">
+                  <Globe className="h-3 w-3" />
+                  En ligne · {project.index}
+                </span>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight">
+                  {project.title}
+                </h3>
+                <p className="text-xs text-white/85">{project.category}</p>
+              </div>
             </div>
 
             <div className="p-6">

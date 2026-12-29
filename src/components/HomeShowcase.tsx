@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  Download,
   Globe,
   Layers,
   MessageCircle,
@@ -31,6 +30,7 @@ import { Crosshair, SectionHeading } from "@/components/SectionHeading";
 import { LightboxModal, LightboxPayload } from "@/components/LightboxModal";
 import { WebProjectModal } from "@/components/WebProjectModal";
 import { WebProjectsInteractive } from "@/components/WebProjectsInteractive";
+import { CreatorSpotlight } from "@/components/CreatorSpotlight";
 
 export function HomeShowcase() {
   const [showcaseTab, setShowcaseTab] = useState<"design" | "web">("design");
@@ -505,74 +505,8 @@ export function HomeShowcase() {
             ))}
           </div>
 
-          {/* Carte directe avec portrait réel */}
-          <div className="mt-12 grid overflow-hidden rounded-3xl border border-ink/[0.08] bg-surface shadow-[0_18px_50px_-30px_rgba(30,30,38,0.22)] md:grid-cols-[300px_1fr]">
-            <div className="relative aspect-[4/4] md:aspect-auto">
-              <Image
-                src={SITE.portraitPath}
-                alt={SITE.founder}
-                fill
-                sizes="(max-width: 768px) 100vw, 300px"
-                className="object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent"
-              />
-            </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-9">
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-deep">
-                  Interlocuteur unique
-                </span>
-                <h3 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-3xl">
-                  Vous échangez directement avec moi.
-                </h3>
-                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
-                  Étudiant en Génie Énergétique & Procédés à l&apos;ENSGEP /
-                  UNSTIM et passionné de design depuis 2024, j&apos;accompagne
-                  chaque projet de l&apos;idée initiale jusqu&apos;à la
-                  livraison finale.
-                </p>
-
-                <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                  {[
-                    "Réponse rapide sous 24 h",
-                    "Devis gratuit et transparent",
-                    "2 séries de révisions incluses",
-                    "Fichiers HD prêts print & web",
-                  ].map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-2 text-sm text-ink-soft"
-                    >
-                      <Check className="h-4 w-4 text-violet" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href="/a-propos" className="pill-cta">
-                  <span>Mon parcours</span>
-                  <span className="pill-badge">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </Link>
-                <a
-                  href={SITE.cvPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ghost-link"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  Télécharger le CV
-                </a>
-              </div>
-            </div>
-          </div>
+          {/* Carte créateur interactive (3D tilt + halo lavande + satellites) */}
+          <CreatorSpotlight variant="home" />
         </div>
       </section>
 

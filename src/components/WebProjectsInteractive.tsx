@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   AnimatePresence,
   motion,
@@ -157,49 +158,44 @@ export function WebProjectsInteractive({
             }}
             className="pointer-events-none fixed z-[70] hidden w-[320px] overflow-hidden rounded-2xl border border-white/80 bg-surface/95 shadow-[0_28px_60px_-20px_rgba(109,40,217,0.42)] backdrop-blur-xl lg:block"
           >
-            {/* Barre de navigateur miniature */}
-            <div
-              className={`relative bg-gradient-to-br ${hovered.accent} p-4 text-white`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-white/60" />
-                  <span className="h-2 w-2 rounded-full bg-white/40" />
-                  <span className="h-2 w-2 rounded-full bg-white/25" />
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] backdrop-blur-sm">
-                  <Globe className="h-2.5 w-2.5" />
-                  Live · {hovered.index}
-                </span>
+            {/* Barre de navigateur miniature + capture réelle du site */}
+            <div className="flex items-center justify-between border-b border-ink/[0.08] bg-canvas px-3 py-2">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
               </div>
-
-              <div className="mt-5">
-                <p className="font-mono text-[10px] text-white/80 truncate">
-                  {hovered.url.replace("https://", "").replace(/\/$/, "")}
-                </p>
-                <p className="mt-1 text-xl font-bold tracking-tight">
-                  {hovered.title}
-                </p>
-              </div>
+              <p className="max-w-[170px] truncate font-mono text-[9.5px] text-muted">
+                {hovered.url.replace("https://", "").replace(/\/$/, "")}
+              </p>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 font-mono text-[9px] text-emerald-700">
+                <Globe className="h-2.5 w-2.5" />
+                Live
+              </span>
             </div>
 
-            <div className="p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-violet-deep">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-wash">
+              <Image
+                src={hovered.previewImage}
+                alt={`Aperçu de ${hovered.title}`}
+                fill
+                sizes="320px"
+                className="object-cover object-top"
+              />
+            </div>
+
+            <div className="p-3.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="truncate text-[15px] font-semibold tracking-tight text-ink">
+                  {hovered.title}
+                </p>
+                <span className="font-mono text-[10px] text-violet-deep">
+                  {hovered.index}
+                </span>
+              </div>
+              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
                 {hovered.category}
               </p>
-              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-soft">
-                {hovered.summary}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {hovered.features.slice(0, 2).map((feat) => (
-                  <span
-                    key={feat}
-                    className="rounded-full bg-mist px-2 py-0.5 text-[10px] text-violet-deep line-clamp-1 max-w-full"
-                  >
-                    {feat}
-                  </span>
-                ))}
-              </div>
             </div>
           </motion.div>
         )}
