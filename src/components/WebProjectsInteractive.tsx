@@ -8,12 +8,14 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowUpRight, Globe, Layers } from "lucide-react";
-import { MouseEvent, useState } from "react";
+import { MouseEvent, useEffect, useState } from "react";
 import { WebProject } from "@/lib/data";
 
 /**
  * Liste interactive inspirée du .pidx de gajone.dev :
- * survoler un projet fait apparaître un aperçu flottant fluide qui suit le curseur.
+ * - Précharge toutes les captures dès le montage pour des transitions instantanées (0 ms)
+ * - Positionne la carte d'aperçu flottante en évitant la navbar et les bords d'écran
+ * - Crossfade fluide par `key={hovered.id}` (aucune image résiduelle d'un autre site)
  */
 export function WebProjectsInteractive({
   projects,
@@ -24,20 +26,61 @@ export function WebProjectsInteractive({
 }) {
   const [hovered, setHovered] = useState<WebProject | null>(null);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const mouseX = useMotionValue(-999);
+  const mouseY = useMotionValue(-999);
   const rotateRaw = useMotionValue(0);
 
-  const springX = useSpring(mouseX, { stiffness: 260, damping: 28, mass: 0.5 });
-  const springY = useSpring(mouseY, { stiffness: 260, damping: 28, mass: 0.5 });
+  const springX = useSpring(mouseX, { stiffness: 280, damping: 28, mass: 0.45 });
+  const springY = useSpring(mouseY, { stiffness: 280, damping: 28, mass: 0.45 });
   const springRotate = useSpring(rotateRaw, { stiffness: 180, damping: 22 });
 
+  // Préchargement des captures pour éliminer les chargements lents ou images périmées
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    projects.forEach((p) => {
+      const img = new window.Image();
+      img.src = p.previewImage;
+    });
+  }, [projects]);
+
+  function computePosition(clientX: number, clientY: number) {
+    const cardW = 320;
+    const cardH = 290;
+    const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+    const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+
+    // Place l'aperçu à droite du curseur, ou à gauche si trop près du bord droit
+    let x = clientX + 36;
+    if (x + cardW + 24 > vw) {
+      x = Math.max(24, clientX - cardW - 36);
+    }
+
+    // Reste toujours sous la navbar flottante (y >= 96px) et au-dessus du bas d'écran
+    const y = Math.max(96, Math.min(vh - cardH - 24, clientY - cardH / 2));
+    return { x, y };
+  }
+
+  function handleRowEnter(project: WebProject, e: MouseEvent<HTMLDivElement>) {
+    const { x, y } = computePosition(e.clientX, e.clientY);
+    if (!hovered) {
+      // Positionne immédiatement au curseur sans glisser depuis (0,0)
+      mouseX.jump(x);
+      mouseY.jump(y);
+      springX.jump(x);
+      springY.jump(y);
+    } else {
+      mouseX.set(x);
+      mouseY.set(y);
+    }
+    setHovered(project);
+  }
+
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    // Coordonnées relatives au viewport pour un aperçu fixe fluide
-    const vx = e.movementX;
-    rotateRaw.set(Math.max(-4, Math.min(4, vx * 0.25)));
-    mouseX.set(e.clientX + 26);
-    mouseY.set(e.clientY - 125);
+    if (!hovered) return;
+    const { x, y } = computePosition(e.clientX, e.clientY);
+    rotateRaw.set(Math.max(-3.5, Math.min(3.5, e.movementX * 0.2)));
+    mouseX.set(x);
+    mouseY.set(y);
   }
 
   function handleMouseLeave() {
@@ -65,7 +108,7 @@ export function WebProjectsInteractive({
                 delay: Math.min(idx * 0.03, 0.24),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              onMouseEnter={() => setHovered(project)}
+              onMouseEnter={(e) => handleRowEnter(project, e)}
               onClick={() => onSelect(project)}
               role="button"
               tabIndex={0}
@@ -75,14 +118,14 @@ export function WebProjectsInteractive({
                   onSelect(project);
                 }
               }}
-              className={`group relative flex cursor-pointer flex-col gap-3 px-5 py-5 transition-colors duration-250 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6 ${
+              className={`group relative flex cursor-pointer flex-col gap-3 px-5 py-5 transition-colors duration-200 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6 ${
                 isActive ? "bg-mist/55" : "hover:bg-mist/35"
               }`}
             >
               {/* Indicateur latéral violet glissant */}
               <span
                 aria-hidden="true"
-                className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-violet-deep via-violet to-lavender transition-opacity duration-250 ${
+                className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-violet-deep via-violet to-lavender transition-opacity duration-200 ${
                   isActive ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -141,24 +184,24 @@ export function WebProjectsInteractive({
         })}
       </div>
 
-      {/* Aperçu flottant suivant le curseur (inspiration gajone.dev/projects) */}
+      {/* Aperçu flottant suivant le curseur (capture réelle préchargée + bornée à l'écran) */}
       <AnimatePresence>
         {hovered && (
           <motion.div
             key="cursor-preview"
             aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.88 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.88 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             style={{
               left: springX,
               top: springY,
               rotate: springRotate,
             }}
-            className="pointer-events-none fixed z-[70] hidden w-[320px] overflow-hidden rounded-2xl border border-white/80 bg-surface/95 shadow-[0_28px_60px_-20px_rgba(109,40,217,0.42)] backdrop-blur-xl lg:block"
+            className="pointer-events-none fixed z-[45] hidden w-[320px] overflow-hidden rounded-2xl border border-white/85 bg-surface/95 shadow-[0_28px_60px_-20px_rgba(109,40,217,0.42)] backdrop-blur-xl lg:block"
           >
-            {/* Barre de navigateur miniature + capture réelle du site */}
+            {/* Barre de navigateur miniature */}
             <div className="flex items-center justify-between border-b border-ink/[0.08] bg-canvas px-3 py-2">
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-rose-400/80" />
@@ -176,9 +219,11 @@ export function WebProjectsInteractive({
 
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-wash">
               <Image
+                key={hovered.id}
                 src={hovered.previewImage}
                 alt={`Aperçu de ${hovered.title}`}
                 fill
+                priority
                 sizes="320px"
                 className="object-cover object-top"
               />

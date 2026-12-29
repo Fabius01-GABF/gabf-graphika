@@ -110,6 +110,7 @@ export default function ProjetsPage() {
                     src={work.image}
                     alt={work.title}
                     fill
+                    loading={idx < 9 ? "eager" : "lazy"}
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
                     className="object-cover"
                   />
@@ -162,6 +163,7 @@ export default function ProjetsPage() {
                     src={col.cover}
                     alt={col.title}
                     fill
+                    loading="eager"
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
