@@ -227,7 +227,7 @@ export function HomeShowcase() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                  className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
                 >
                   {featuredWorks.map((work, idx) => (
                     <button
@@ -241,31 +241,31 @@ export function HomeShowcase() {
                           index: idx,
                         })
                       }
-                      className="group flex flex-col text-left"
+                      className="group flex w-full min-w-0 max-w-full flex-col text-left"
                     >
                       {/* Cadre .mat inspiré d'adamperlis.com */}
                       <div className="mat-frame relative aspect-[4/3] w-full overflow-hidden rounded-2xl p-4 transition-all duration-300 group-hover:border-violet/30 group-hover:shadow-[0_18px_40px_-24px_rgba(124,58,237,0.35)]">
-                        <div className="relative h-full w-full overflow-hidden rounded-lg shadow-[0_8px_22px_-12px_rgba(30,30,38,0.28)] transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                        <div className="relative h-full w-full overflow-hidden rounded-lg bg-white/70 shadow-[0_8px_22px_-12px_rgba(30,30,38,0.22)] transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                           <Image
                             src={work.image}
                             alt={work.title}
                             fill
                             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
-                            className="object-cover"
+                            className="object-contain"
                           />
                         </div>
                       </div>
 
-                      <div className="mt-3.5 flex items-baseline justify-between gap-3 px-0.5">
-                        <div>
-                          <h3 className="text-[15.5px] font-medium tracking-tight text-ink transition-colors group-hover:text-violet-deep">
+                      <div className="mt-3.5 flex w-full min-w-0 items-baseline justify-between gap-3 px-0.5">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="truncate text-[15.5px] font-medium tracking-tight text-ink transition-colors group-hover:text-violet-deep">
                             {work.title}
                           </h3>
                           <p className="mt-0.5 font-mono text-[11px] text-faint">
                             {work.categoryLabel}
                           </p>
                         </div>
-                        <span className="font-mono text-[11px] tabular-nums text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-violet">
+                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-violet">
                           ↗
                         </span>
                       </div>

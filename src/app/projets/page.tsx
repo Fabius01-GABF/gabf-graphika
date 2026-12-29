@@ -84,7 +84,7 @@ export default function ProjetsPage() {
         {/* Grille des visuels */}
         <motion.div
           layout
-          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {filtered.map((work, idx) => (
             <motion.button
@@ -102,22 +102,22 @@ export default function ProjetsPage() {
                   index: idx,
                 })
               }
-              className="group flex flex-col text-left"
+              className="group flex w-full min-w-0 max-w-full flex-col text-left"
             >
               <div className="mat-frame relative aspect-[4/3] w-full overflow-hidden rounded-2xl p-3.5 transition-all duration-300 group-hover:border-violet/30 group-hover:shadow-[0_18px_40px_-24px_rgba(124,58,237,0.35)]">
-                <div className="relative h-full w-full overflow-hidden rounded-lg shadow-[0_6px_18px_-10px_rgba(30,30,38,0.28)] transition-transform duration-500 group-hover:scale-[1.03]">
+                <div className="relative h-full w-full overflow-hidden rounded-lg bg-white/70 shadow-[0_6px_18px_-10px_rgba(30,30,38,0.22)] transition-transform duration-500 group-hover:scale-[1.03]">
                   <Image
                     src={work.image}
                     alt={work.title}
                     fill
                     loading={idx < 9 ? "eager" : "lazy"}
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
               </div>
-              <div className="mt-3 flex items-baseline justify-between gap-2 px-0.5">
-                <div className="min-w-0">
+              <div className="mt-3 flex w-full min-w-0 items-baseline justify-between gap-2 px-0.5">
+                <div className="min-w-0 flex-1">
                   <h2 className="truncate text-[15px] font-medium text-ink transition-colors group-hover:text-violet-deep">
                     {work.title}
                   </h2>
@@ -125,7 +125,7 @@ export default function ProjetsPage() {
                     {work.categoryLabel}
                   </p>
                 </div>
-                <span className="font-mono text-[11px] tabular-nums text-faint">
+                <span className="shrink-0 font-mono text-[11px] tabular-nums text-faint">
                   {work.year}
                 </span>
               </div>
@@ -156,7 +156,7 @@ export default function ProjetsPage() {
                     index: 0,
                   })
                 }
-                className="group overflow-hidden rounded-2xl border border-ink/[0.08] bg-surface text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/35 hover:shadow-[0_18px_40px_-24px_rgba(124,58,237,0.3)]"
+                className="group flex w-full min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-ink/[0.08] bg-surface text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/35 hover:shadow-[0_18px_40px_-24px_rgba(124,58,237,0.3)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-wash">
                   <Image
