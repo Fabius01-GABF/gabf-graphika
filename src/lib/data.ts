@@ -439,6 +439,63 @@ export const GRAPHIC_WORKS: GraphicWork[] = [
     image: "/assets/flyer_compte_rebours_jegep.jpg",
     year: "2026",
   },
+  // Une affiche phare par collection (Collections 01 à 07)
+  {
+    id: "col1-10-ans-gang",
+    title: "10 ans du Gang (Collection 01)",
+    category: "packs",
+    categoryLabel: "Packs & supports",
+    image: "/assets/collections/Collection 1/10_ans_du_gang_by_gabf.jpg",
+    year: "2025",
+  },
+  {
+    id: "col2-campagne-banner",
+    title: "Campagne Bannière & Flyer (Collection 02)",
+    category: "packs",
+    categoryLabel: "Packs & supports",
+    image: "/assets/collections/Collection 2/BANNER.jpg",
+    year: "2025",
+  },
+  {
+    id: "col3-grand-format",
+    title: "Grand Format 170×105 cm (Collection 03)",
+    category: "flyers",
+    categoryLabel: "Flyers & affiches",
+    image: "/assets/collections/Collection 3/FLYER_170x105cm.jpg",
+    year: "2025",
+  },
+  {
+    id: "col4-test-sanguin-cel",
+    title: "Sensibilisation Santé CEL (Collection 04)",
+    category: "evenementiel",
+    categoryLabel: "Événementiel",
+    image: "/assets/collections/Collection 4/GS_TEST_SANGUIN_CEL.jpg",
+    year: "2026",
+  },
+  {
+    id: "col5-queens-night-pack",
+    title: "Queens Night CEL — Affiche (Collection 05)",
+    category: "evenementiel",
+    categoryLabel: "Événementiel",
+    image: "/assets/collections/Collection 5/FLYER_P.png",
+    year: "2026",
+  },
+  {
+    id: "col6-feua-affiche",
+    title: "Pack Événementiel FEUA (Collection 06)",
+    category: "evenementiel",
+    categoryLabel: "Événementiel",
+    image: "/assets/collections/Collection 6/FLYER_FULLv.jpg",
+    year: "2026",
+  },
+  {
+    id: "col7-packs-etudiants",
+    title: "Packs Étudiants & Jurys (Collection 07)",
+    category: "packs",
+    categoryLabel: "Packs & supports",
+    image: "/assets/collections/Collection 7/packs_etudiants.jpg",
+    year: "2026",
+  },
 ];
 
 export interface CollectionItem {
@@ -546,6 +603,16 @@ export const COLLECTIONS: CollectionItem[] = [
       "/assets/collections/Collection 6/JJ.jpg",
       "/assets/collections/Collection 6/bache_3x2,5m_.jpg",
       "/assets/collections/Collection 6/REMERCIEMENT.jpg",
+    ],
+  },
+  {
+    id: "col-7",
+    title: "Collection 07 — Packs Étudiants & Jurys",
+    subtitle: "Affiches promotionnelles pour soutenances & jurys",
+    cover: "/assets/collections/Collection 7/packs_etudiants.jpg",
+    images: [
+      "/assets/collections/Collection 7/packs_etudiants.jpg",
+      "/assets/collections/Collection 7/packs_jurys.jpg",
     ],
   },
 ];
