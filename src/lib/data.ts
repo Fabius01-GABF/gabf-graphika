@@ -16,7 +16,7 @@ export const SITE = {
   availability: "Disponible pour nouveaux projets",
   education: "Génie Énergétique et Procédés — ENSGEP / UNSTIM",
   languages: "Français · Anglais · Fon",
-  cvPath: "/cv/CV_GABF_Graphika.pdf",
+  cvPath: "/cv/CV_GABF_Graphika_2026.pdf",
   portraitPath: "/assets/ma_photo.jpg",
   logoPath: "/logo/logo_gabf.svg",
 };
