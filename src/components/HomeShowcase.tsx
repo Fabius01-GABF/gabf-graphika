@@ -32,6 +32,7 @@ import { WebProjectModal } from "@/components/WebProjectModal";
 import { WebProjectsInteractive } from "@/components/WebProjectsInteractive";
 import { CreatorSpotlight } from "@/components/CreatorSpotlight";
 import { AdamPerlisManifesto } from "@/components/AdamPerlisManifesto";
+import { ScrubText } from "@/components/ScrubText";
 
 export function HomeShowcase() {
   const [showcaseTab, setShowcaseTab] = useState<"design" | "web">("design");
@@ -91,7 +92,7 @@ export function HomeShowcase() {
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="relative max-w-4xl"
             >
-              <h1 className="text-[clamp(2.9rem,8.4vw,6.8rem)] font-bold leading-[0.94] tracking-[-0.045em]">
+              <h1 className="text-[clamp(2.45rem,8.4vw,6.8rem)] font-bold leading-[0.94] tracking-[-0.045em] break-words">
                 <span className="inline-flex items-start gap-2 text-ink-gradient">
                   Design
                   <SparkleMark className="mt-1 h-7 w-7 sm:mt-2 sm:h-10 sm:w-10" />
@@ -580,11 +581,12 @@ export function HomeShowcase() {
             Votre projet
           </div>
 
-          <h2 className="mt-6 text-[clamp(2.4rem,6.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink">
-            Un projet créatif ?
-            <br />
-            <span className="text-violet-gradient">Parlons-en.</span>
-          </h2>
+          <ScrubText
+            as="h2"
+            text="Un projet créatif ?"
+            accent="Parlons-en."
+            className="mt-6 text-[clamp(2.2rem,6.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink"
+          />
 
           <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-ink-soft">
             Le premier échange est gratuit, sans engagement, et je vous réponds

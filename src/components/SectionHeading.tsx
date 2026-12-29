@@ -1,3 +1,66 @@
+"use client";
+
+import { motion, MotionValue, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+
+function HeadingWord({
+  word,
+  accent,
+  progress,
+  range,
+}: {
+  word: string;
+  accent?: boolean;
+  progress: MotionValue<number>;
+  range: [number, number];
+}) {
+  const opacity = useTransform(progress, range, [0.22, 1]);
+  const y = useTransform(progress, range, [6, 0]);
+  return (
+    <motion.span
+      style={{ opacity, y }}
+      className={`inline-block mr-[0.25em] will-change-transform ${
+        accent ? "text-violet-gradient" : ""
+      }`}
+    >
+      {word}
+    </motion.span>
+  );
+}
+
+function ScrubInline({ text, accent }: { text: string; accent?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.94", "end 0.65"],
+  });
+
+  const words = [
+    ...text.split(" ").filter(Boolean).map((w) => ({ w, accent: false })),
+    ...(accent
+      ? accent.split(" ").filter(Boolean).map((w) => ({ w, accent: true }))
+      : []),
+  ];
+
+  return (
+    <span ref={ref} className="inline">
+      {words.map((item, i) => {
+        const start = i / Math.max(words.length, 1);
+        const end = Math.min(1, start + 0.25);
+        return (
+          <HeadingWord
+            key={`${item.w}-${i}`}
+            word={item.w}
+            accent={item.accent}
+            progress={scrollYProgress}
+            range={[start, end]}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
 export function SectionHeading({
   index,
   kicker,
@@ -37,8 +100,7 @@ export function SectionHeading({
       </div>
 
       <Tag className="mt-4 text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-ink">
-        {title}{" "}
-        {accent ? <span className="text-violet-gradient">{accent}</span> : null}
+        <ScrubInline text={title} accent={accent} />
       </Tag>
 
       {subtitle ? (

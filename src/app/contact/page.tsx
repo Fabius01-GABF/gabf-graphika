@@ -60,7 +60,7 @@ export default function ContactPage() {
         {/* Grand lien email direct */}
         <a
           href={`mailto:${SITE.email}`}
-          className="group mt-10 inline-flex flex-wrap items-center gap-3 text-[clamp(1.5rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink transition-colors hover:text-violet-deep"
+          className="group mt-10 inline-flex max-w-full flex-wrap items-center gap-3 text-[clamp(1.25rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink break-all transition-colors hover:text-violet-deep sm:break-normal"
         >
           <span>{SITE.email}</span>
           <ArrowUpRight className="h-7 w-7 text-violet transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
