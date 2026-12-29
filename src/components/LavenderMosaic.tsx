@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 /**
  * Mosaïque de carreaux 3D en verre dépoli lavande/violet,
- * inspirée directement de l'image de référence fournie par l'utilisateur.
+ * avec cycles d'apparition, fondu et réapparition fluides.
  */
 const TILE_ROWS = [
   // [intensité 0 = vide, 1 = léger, 2 = moyen, 3 = fort]
@@ -15,6 +15,16 @@ const TILE_ROWS = [
   [2, 3, 3, 2, 2, 2, 2, 1, 1, 1],
   [2, 2, 3, 3, 3, 2, 2, 1, 1, 0],
 ];
+
+// Décalages et durées déterministes pour un effet organique vivant
+function tileTiming(rIdx: number, cIdx: number) {
+  const seed = (rIdx * 13 + cIdx * 7) % 11;
+  return {
+    duration: 4.8 + (seed % 5) * 1.1,
+    delay: seed * 0.45,
+    shouldPulseDeep: (rIdx + cIdx) % 3 === 0,
+  };
+}
 
 export function LavenderMosaic({
   variant = "hero",
@@ -28,8 +38,17 @@ export function LavenderMosaic({
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Halo lavande organique sous la mosaïque */}
-      <div
+      {/* Halo lavande organique animé sous la mosaïque */}
+      <motion.div
+        animate={{
+          opacity: [0.85, 1, 0.85],
+          scale: [1, 1.04, 1],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
         className={`absolute inset-x-0 bottom-0 ${
           variant === "finale" ? "h-[95%]" : "h-[72%]"
         }`}
@@ -40,7 +59,16 @@ export function LavenderMosaic({
               : "radial-gradient(58% 72% at 38% 100%, rgba(139,70,246,0.42) 0%, rgba(194,153,253,0.26) 44%, rgba(244,243,247,0) 78%)",
         }}
       />
-      <div
+      <motion.div
+        animate={{
+          opacity: [0.6, 0.95, 0.6],
+          x: [0, -18, 0],
+        }}
+        transition={{
+          duration: 11,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
         className="absolute right-[-6%] bottom-[6%] h-[46%] w-[42%] rounded-full blur-3xl"
         style={{
           background:
@@ -48,7 +76,7 @@ export function LavenderMosaic({
         }}
       />
 
-      {/* Grille de carreaux 3D translucides */}
+      {/* Grille de carreaux 3D translucides avec apparitions / fondus / réapparitions */}
       <div
         className={`absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-2 sm:px-4 ${
           variant === "finale" ? "opacity-85" : "opacity-95"
@@ -73,24 +101,32 @@ export function LavenderMosaic({
                   />
                 );
               }
+
+              const baseOpacity = level === 3 ? 0.96 : level === 2 ? 0.84 : 0.56;
+              const { duration, delay, shouldPulseDeep } = tileTiming(rIdx, cIdx);
+              const lowOpacity = shouldPulseDeep ? 0.14 : Math.max(0.28, baseOpacity - 0.36);
+
               return (
                 <motion.div
                   key={`${rIdx}-${cIdx}`}
-                  initial={{ opacity: 0, y: 14, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{
-                    duration: 0.7,
-                    delay: (rIdx * 0.04 + cIdx * 0.025) % 0.5,
-                    ease: [0.22, 1, 0.36, 1],
+                  initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                  animate={{
+                    opacity: [lowOpacity, baseOpacity, baseOpacity, lowOpacity],
+                    y: [4, -2, -2, 4],
+                    scale: [0.97, 1, 1.01, 0.97],
                   }}
-                  className={`aspect-square ${
+                  transition={{
+                    duration,
+                    delay,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className={`aspect-square will-change-transform ${
                     cIdx >= 6 ? "hidden sm:block" : ""
                   } ${
                     level === 3
                       ? "frosted-tile frosted-tile-strong"
-                      : level === 2
-                        ? "frosted-tile opacity-90"
-                        : "frosted-tile opacity-55"
+                      : "frosted-tile"
                   }`}
                 />
               );
@@ -104,11 +140,13 @@ export function LavenderMosaic({
 
 export function SparkleMark({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 28 28"
       fill="none"
       aria-hidden="true"
       className={className}
+      animate={{ rotate: [0, 6, 0, -4, 0], scale: [1, 1.06, 1] }}
+      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
     >
       <path
         d="M11 2C11.4 7.8 13.2 9.6 19 10C13.2 10.4 11.4 12.2 11 18C10.6 12.2 8.8 10.4 3 10C8.8 9.6 10.6 7.8 11 2Z"
@@ -117,7 +155,7 @@ export function SparkleMark({ className = "w-5 h-5" }: { className?: string }) {
       <path
         d="M22 14C22.25 17 23 17.75 26 18C23 18.25 22.25 19 22 22C21.75 19 21 18.25 18 18C21 17.75 21.75 17 22 14Z"
         fill="#a46bf9"
-        opacity="0.8"
+        opacity="0.85"
       />
       <defs>
         <linearGradient id="sparkle-grad" x1="3" y1="2" x2="19" y2="18">
@@ -125,6 +163,6 @@ export function SparkleMark({ className = "w-5 h-5" }: { className?: string }) {
           <stop offset="100%" stopColor="#8b46f6" />
         </linearGradient>
       </defs>
-    </svg>
+    </motion.svg>
   );
 }

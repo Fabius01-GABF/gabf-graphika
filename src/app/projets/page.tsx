@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Globe, Images, Sparkles } from "lucide-react";
+import { ArrowUpRight, Images, Sparkles } from "lucide-react";
 import { useState } from "react";
 import {
   COLLECTIONS,
@@ -16,6 +16,7 @@ import {
 import { SectionHeading } from "@/components/SectionHeading";
 import { LightboxModal, LightboxPayload } from "@/components/LightboxModal";
 import { WebProjectModal } from "@/components/WebProjectModal";
+import { WebProjectsInteractive } from "@/components/WebProjectsInteractive";
 
 export default function ProjetsPage() {
   const [filter, setFilter] = useState<"all" | GraphicCategory>("all");
@@ -190,60 +191,14 @@ export default function ProjetsPage() {
             subtitle={`${WEB_PROJECTS.length} plateformes web livrées et accessibles directement en ligne.`}
           />
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {WEB_PROJECTS.map((project) => (
-              <article
-                key={project.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-ink/[0.08] bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/35 hover:shadow-[0_18px_40px_-24px_rgba(124,58,237,0.3)]"
-              >
-                <div
-                  className={`flex h-36 flex-col justify-between bg-gradient-to-br ${project.accent} p-4 text-white`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-white/80">
-                      {project.index}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] backdrop-blur-xs">
-                      <Globe className="h-3 w-3" />
-                      En ligne
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-semibold tracking-tight">
-                    {project.title}
-                  </h3>
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-violet-deep">
-                      {project.category}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-ink/[0.06] pt-4">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedWeb(project)}
-                      className="text-[13px] font-medium text-ink hover:text-violet-deep"
-                    >
-                      Ce qui est inclus
-                    </button>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full bg-mist px-3 py-1 font-mono text-[11px] font-medium text-violet-deep hover:bg-violet hover:text-white"
-                    >
-                      Ouvrir
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
+          <div className="mt-10">
+            <p className="mb-4 hidden font-mono text-[11px] uppercase tracking-[0.14em] text-faint lg:block">
+              Survolez un projet pour afficher l&apos;aperçu interactif
+            </p>
+            <WebProjectsInteractive
+              projects={WEB_PROJECTS}
+              onSelect={(project) => setSelectedWeb(project)}
+            />
           </div>
         </section>
 

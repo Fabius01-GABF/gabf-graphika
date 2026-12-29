@@ -28,6 +28,11 @@ export const metadata: Metadata = {
     "flyers",
     "site vitrine",
   ],
+  icons: {
+    icon: [{ url: "/logo/logo_gabf.svg", type: "image/svg+xml" }],
+    shortcut: "/logo/logo_gabf.svg",
+    apple: "/logo/logo_gabf.svg",
+  },
   openGraph: {
     title: "GABF GRAPHIKA — Design graphique & création web IA",
     description:

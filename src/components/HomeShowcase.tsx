@@ -30,6 +30,7 @@ import { LavenderMosaic, SparkleMark } from "@/components/LavenderMosaic";
 import { Crosshair, SectionHeading } from "@/components/SectionHeading";
 import { LightboxModal, LightboxPayload } from "@/components/LightboxModal";
 import { WebProjectModal } from "@/components/WebProjectModal";
+import { WebProjectsInteractive } from "@/components/WebProjectsInteractive";
 
 export function HomeShowcase() {
   const [showcaseTab, setShowcaseTab] = useState<"design" | "web">("design");
@@ -276,69 +277,14 @@ export function HomeShowcase() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
                 >
-                  {WEB_PROJECTS.map((project) => (
-                    <article
-                      key={project.id}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-ink/[0.08] bg-canvas transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/35 hover:shadow-[0_18px_42px_-24px_rgba(124,58,237,0.35)]"
-                    >
-                      {/* Mini fenêtre navigateur éditoriale */}
-                      <div
-                        className={`relative flex h-40 flex-col justify-between bg-gradient-to-br ${project.accent} p-4 text-white`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-white/55" />
-                            <span className="h-2 w-2 rounded-full bg-white/40" />
-                            <span className="h-2 w-2 rounded-full bg-white/25" />
-                          </div>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] backdrop-blur-xs">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                            En ligne
-                          </span>
-                        </div>
-                        <div>
-                          <span className="font-mono text-[11px] text-white/75">
-                            {project.index}
-                          </span>
-                          <h3 className="text-xl font-semibold tracking-tight">
-                            {project.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-1 flex-col justify-between p-5">
-                        <div>
-                          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-violet-deep">
-                            {project.category}
-                          </p>
-                          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
-                            {project.summary}
-                          </p>
-                        </div>
-
-                        <div className="mt-5 flex items-center justify-between border-t border-ink/[0.06] pt-4">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedWeb(project)}
-                            className="text-[13px] font-medium text-ink transition-colors hover:text-violet-deep"
-                          >
-                            Détails & inclus
-                          </button>
-                          <a
-                            href={project.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-full bg-mist px-3 py-1 font-mono text-[11px] font-medium text-violet-deep transition-colors hover:bg-violet hover:text-white"
-                          >
-                            Visiter
-                            <ArrowUpRight className="h-3 w-3" />
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
+                  <p className="mb-4 hidden font-mono text-[11px] uppercase tracking-[0.14em] text-faint lg:block">
+                    Survolez un projet pour afficher l&apos;aperçu interactif
+                  </p>
+                  <WebProjectsInteractive
+                    projects={WEB_PROJECTS}
+                    onSelect={(project) => setSelectedWeb(project)}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -369,10 +315,14 @@ export function HomeShowcase() {
           />
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {SERVICES.map((service) => (
-              <div
+            {SERVICES.map((service, idx) => (
+              <motion.div
                 key={service.slug}
-                className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-ink/[0.08] bg-surface p-6 shadow-[0_14px_40px_-28px_rgba(30,30,38,0.2)] sm:p-8"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-ink/[0.08] bg-surface p-6 shadow-[0_14px_40px_-28px_rgba(30,30,38,0.2)] transition-shadow duration-300 hover:shadow-[0_24px_54px_-28px_rgba(124,58,237,0.28)] sm:p-8"
               >
                 <Crosshair className="absolute top-3.5 left-3.5" />
                 <Crosshair className="absolute top-3.5 right-3.5" />
@@ -451,7 +401,7 @@ export function HomeShowcase() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -531,10 +481,14 @@ export function HomeShowcase() {
 
           {/* Timeline 5 étapes */}
           <div className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS_STEPS.map((step) => (
-              <div
+            {PROCESS_STEPS.map((step, idx) => (
+              <motion.div
                 key={step.num}
-                className="relative flex flex-col justify-between rounded-2xl border border-ink/[0.08] bg-surface p-5 transition-colors hover:border-violet/30"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex flex-col justify-between rounded-2xl border border-ink/[0.08] bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/35 hover:shadow-[0_14px_30px_-22px_rgba(124,58,237,0.3)]"
               >
                 <div>
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-mist font-mono text-[12px] font-semibold text-violet-deep">
@@ -547,7 +501,7 @@ export function HomeShowcase() {
                     {step.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 

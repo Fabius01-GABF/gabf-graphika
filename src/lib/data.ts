@@ -102,6 +102,7 @@ export const GRAPHIC_WORKS: GraphicWork[] = [
     category: "flyers",
     categoryLabel: "Flyers & affiches",
     image: "/assets/soutenance-ingenieur-ensgep.jpg",
+    featured: true,
     year: "2026",
   },
   {
@@ -120,7 +121,6 @@ export const GRAPHIC_WORKS: GraphicWork[] = [
     category: "web",
     categoryLabel: "Web & IA",
     image: "/assets/pack_dev_web_mobile.jpg",
-    featured: true,
     year: "2026",
   },
   {
@@ -785,7 +785,7 @@ export const SERVICES = [
       "Connexion WhatsApp & formulaires de contact",
       "Déploiement Vercel & mise en ligne incluse",
     ],
-    visual: "/assets/pack_dev_web_mobile.jpg",
+    visual: "/assets/soutenance-ingenieur-ensgep.jpg",
   },
 ];
 
