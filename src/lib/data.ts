@@ -453,7 +453,7 @@ export const COLLECTIONS: CollectionItem[] = [
   {
     id: "col-1",
     title: "Collection 01 — 10 ans du Gang",
-    subtitle: "Identité événementielle & 15 mockups déclinés",
+    subtitle: "Visuels événementiels & 15 mockups déclinés",
     cover: "/assets/collections/Collection 1/10_ans_du_gang_by_gabf.jpg",
     images: [
       "/assets/collections/Collection 1/10_ans_du_gang_by_gabf.jpg",
@@ -708,7 +708,7 @@ export const WEB_PROJECTS: WebProject[] = [
     summary:
       "Première version du portfolio officiel du studio : graphisme, sites web, services et grille tarifaire 2026.",
     features: [
-      "Identité et charte graphique complètes",
+      "Design violet & interface soignée",
       "Galerie de projets avec lightbox",
       "Pages services, tarifs et contact",
       "Thème clair / sombre & menu mobile",
@@ -724,7 +724,7 @@ export const WEB_PROJECTS: WebProject[] = [
     summary:
       "Site officiel conçu pour l'événement JEB27 de l'ENSBBA : présentation, programme et informations pratiques.",
     features: [
-      "Présentation de l'événement & identité dédiée",
+      "Présentation de l'événement & visuels dédiés",
       "Informations pratiques et navigation claire",
       "Design moderne responsive mobile & desktop",
       "Déploiement rapide sur Vercel",
