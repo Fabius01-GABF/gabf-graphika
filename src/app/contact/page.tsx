@@ -26,7 +26,7 @@ function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
 
 export default function ContactPage() {
   const [name, setName] = useState("");
-  const [projectType, setProjectType] = useState("Design graphique (logo, flyer, pack)");
+  const [projectType, setProjectType] = useState("Design graphique (flyer, affiche, pack)");
   const [budget, setBudget] = useState("À définir ensemble");
   const [message, setMessage] = useState("");
 
@@ -167,7 +167,7 @@ export default function ContactPage() {
                     onChange={(e) => setProjectType(e.target.value)}
                     className="w-full rounded-xl border border-ink/10 bg-canvas px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-violet"
                   >
-                    <option>Design graphique (logo, flyer, pack)</option>
+                    <option>Design graphique (flyer, affiche, pack)</option>
                     <option>Pack événementiel (bâche, kakémono, badges)</option>
                     <option>Visuels réseaux sociaux</option>
                     <option>Landing page / Site vitrine IA</option>

@@ -15,7 +15,7 @@ Portfolio officiel de **GABF GRAPHIKA** — Design graphique & création web IA 
 - `/` — Accueil (hero mosaïque lavande, sélection Design / Sites Web IA, services, témoignages, méthode, FAQ)
 - `/projets` — Catalogue filtrable des visuels, 5 collections multi-images et 9 sites web en ligne
 - `/services` — Pôles Design graphique & Création Web IA
-- `/tarifs` — Grille tarifaire 2026 (18 prestations en FCFA)
+- `/tarifs` — Grille tarifaire 2026 (17 prestations en FCFA)
 - `/a-propos` — Parcours, compétences, outils et CV PDF
 - `/contact` — Coordonnées directes & formulaire de brief WhatsApp
 - `/mentions-legales`, `/confidentialite`, `/cgv`

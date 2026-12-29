@@ -11,7 +11,7 @@ import { Crosshair, SectionHeading } from "@/components/SectionHeading";
 export const metadata = {
   title: "Services",
   description:
-    "Design graphique et création de sites web assistée par l'IA — du logo à la mise en ligne.",
+    "Design graphique et création de sites web assistée par l'IA — des flyers à la mise en ligne.",
 };
 
 export default function ServicesPage() {

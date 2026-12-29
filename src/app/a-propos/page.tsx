@@ -46,7 +46,7 @@ export default function AProposPage() {
                   graphique, découverte dès la fin de ma première année
                   d&apos;études en Génie Énergétique et Procédés. Ce qui a
                   commencé comme une expérimentation est rapidement devenu une
-                  pratique exigeante : flyers, affiches, logos et supports
+                  pratique exigeante : flyers, affiches, packs et supports
                   graphiques prennent forme pour des clients locaux et à
                   distance.
                 </p>

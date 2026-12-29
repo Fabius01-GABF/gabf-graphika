@@ -754,13 +754,13 @@ export const SERVICES = [
     slug: "design-graphique",
     kicker: "01 / DESIGN GRAPHIQUE",
     title: "Des visuels qui captent le regard.",
-    subtitle: "Logo, flyers & supports visuels",
+    subtitle: "Flyers, affiches & supports visuels",
     description:
-      "Des visuels percutants et lisibles sur tous vos supports — du logo épuré aux affiches grand format prêtes pour l'impression.",
+      "Des visuels percutants et lisibles sur tous vos supports — des flyers aux affiches grand format prêtes pour l'impression.",
     priceFrom: "À partir de 5 000 FCFA",
     delay: "48–72 h",
     items: [
-      "Création de logos, cartes de visite & badges",
+      "Cartes de visite, badges & étiquettes",
       "Flyers, affiches & annonces (A4, A3, 170×105 cm)",
       "Packs graphiques & templates réutilisables",
       "Couvertures, bannières & visuels réseaux sociaux",
@@ -789,7 +789,7 @@ export const SERVICES = [
   },
 ];
 
-export type PricingCategory = "logos" | "affiches" | "print" | "digital" | "web";
+export type PricingCategory = "supports" | "affiches" | "print" | "digital" | "web";
 
 export interface PricingItem {
   num: string;
@@ -802,7 +802,7 @@ export interface PricingItem {
 
 export const PRICING_CATEGORIES: { id: "all" | PricingCategory; label: string }[] = [
   { id: "all", label: "Tout" },
-  { id: "logos", label: "Logos & supports" },
+  { id: "supports", label: "Cartes, badges & étiquettes" },
   { id: "affiches", label: "Affiches" },
   { id: "print", label: "Print & événementiel" },
   { id: "digital", label: "Digital" },
@@ -812,83 +812,76 @@ export const PRICING_CATEGORIES: { id: "all" | PricingCategory; label: string }[
 export const PRICING_ITEMS: PricingItem[] = [
   {
     num: "01",
-    name: "Logo professionnel",
-    category: "logos",
-    price: "20 000 FCFA",
-    description: "Création d'un logo unique, déclinable et prêt pour tous vos supports.",
-  },
-  {
-    num: "02",
     name: "Carte de visite",
-    category: "logos",
+    category: "supports",
     price: "10 000 FCFA",
     description: "Design recto-verso soigné, prêt à imprimer.",
   },
   {
-    num: "03",
+    num: "02",
     name: "Badges",
-    category: "logos",
+    category: "supports",
     price: "5 000 FCFA",
     description: "Badges nominatifs et badges événementiels, formats standards.",
   },
   {
-    num: "04",
+    num: "03",
     name: "Étiquette",
-    category: "logos",
+    category: "supports",
     price: "6 000 FCFA",
     description: "Design d'étiquettes produit, alimentaires ou cosmétiques.",
   },
   {
-    num: "05",
+    num: "04",
     name: "Affiche formation",
     category: "affiches",
     price: "10 000 FCFA",
     description: "Visuel percutant pour vos formations et séminaires.",
   },
   {
-    num: "06",
+    num: "05",
     name: "Affiche d'annonce",
     category: "affiches",
     price: "10 000 FCFA",
     description: "Annonce claire et lisible, adaptée à tout format d'impression.",
   },
   {
-    num: "07",
+    num: "06",
     name: "Affiche coming soon",
     category: "affiches",
     price: "7 000 FCFA",
     description: "Teaser visuel pour créer l'attente avant un lancement.",
   },
   {
-    num: "08",
+    num: "07",
     name: "Autres affiches",
     category: "affiches",
     price: "10 000 FCFA",
     description: "Concerts, soirées, annonces institutionnelles : on s'adapte.",
   },
   {
-    num: "09",
+    num: "08",
     name: "Flyer d'anniversaire",
     category: "affiches",
     price: "7 000 FCFA",
     description: "Invitation design pour célébrer votre anniversaire.",
   },
   {
-    num: "10",
+    num: "09",
     name: "Bâche",
     category: "print",
     price: "10 000 FCFA",
     description: "Grand format d'extérieur, conçu pour être vu de loin.",
   },
   {
-    num: "11",
+    num: "10",
     name: "Kakémono",
     category: "print",
     price: "15 000 FCFA",
     description: "Bannière verticale élégante pour expositions et événements.",
   },
   {
-    num: "12",
+    num: "11",
     name: "Événement complet",
     category: "print",
     price: "Sur mesure",
@@ -896,21 +889,21 @@ export const PRICING_ITEMS: PricingItem[] = [
     description: "Pack intégral : affiches, bâches, badges et visuels dédiés.",
   },
   {
-    num: "13",
+    num: "12",
     name: "J'y serai",
     category: "print",
     price: "5 000 FCFA",
     description: "Confirmation de présence au format bannière réseaux.",
   },
   {
-    num: "14",
+    num: "13",
     name: "Bannière Facebook",
     category: "digital",
     price: "7 000 FCFA",
     description: "Couverture aux dimensions parfaites pour votre page.",
   },
   {
-    num: "15",
+    num: "14",
     name: "Visuels réseaux sociaux",
     category: "digital",
     price: "Sur demande",
@@ -918,21 +911,21 @@ export const PRICING_ITEMS: PricingItem[] = [
     description: "Posts, stories et packs de visuels pour animer vos réseaux.",
   },
   {
-    num: "16",
+    num: "15",
     name: "Landing page",
     category: "web",
     price: "75 000 FCFA",
     description: "Page unique responsive, pensée pour convertir et connectée à votre WhatsApp.",
   },
   {
-    num: "17",
+    num: "16",
     name: "Site vitrine",
     category: "web",
     price: "120 000 FCFA",
     description: "Jusqu'à 5 pages, design sur mesure, rapide et adapté mobile.",
   },
   {
-    num: "18",
+    num: "17",
     name: "Maintenance web",
     category: "web",
     price: "25 000 FCFA / mois",
@@ -1007,7 +1000,7 @@ export const TESTIMONIALS = [
 ];
 
 export const SKILLS = [
-  { num: "01", name: "Logos & supports", detail: "Logos, badges, cartes & étiquettes", level: 88 },
+  { num: "01", name: "Supports print", detail: "Badges, cartes de visite & étiquettes", level: 88 },
   { num: "02", name: "Print", detail: "Flyers, affiches & bâches", level: 95 },
   { num: "03", name: "Social media", detail: "Contenus réseaux sociaux", level: 90 },
   { num: "04", name: "Web & IA", detail: "Sites vitrines & landing pages", level: 82 },
@@ -1049,7 +1042,7 @@ export const FAQ_ITEMS = [
     category: "Délais",
     question: "Quel est le délai de livraison ?",
     answer:
-      "Pour un visuel (logo, affiche, flyer) : comptez 48 h à 72 h (jusqu'à 5 jours selon la complexité). Pour un site vitrine ou une landing page : 5 à 10 jours selon le périmètre.",
+      "Pour un visuel (affiche, flyer, support) : comptez 48 h à 72 h (jusqu'à 5 jours selon la complexité). Pour un site vitrine ou une landing page : 5 à 10 jours selon le périmètre.",
   },
   {
     num: "04",
@@ -1063,7 +1056,7 @@ export const FAQ_ITEMS = [
     category: "Fichiers",
     question: "Dans quels formats sont livrés les fichiers ?",
     answer:
-      "PNG, JPG et PDF haute définition prêts pour le web ou l'impression, ainsi que les formats vectoriels SVG/PDF pour les logos et les sources sur demande raisonnable.",
+      "PNG, JPG et PDF haute définition prêts pour le web ou l'impression, ainsi que les fichiers sources sur demande raisonnable.",
   },
   {
     num: "06",
