@@ -37,7 +37,7 @@ export default function TarifsPage() {
               01 / Design graphique
             </span>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink">
-              Votre identité, prête à imprimer.
+              Vos visuels, prêts à imprimer.
             </h2>
             <p className="mt-4 text-3xl font-bold tracking-tight text-ink">
               5 000 FCFA{" "}

@@ -168,9 +168,9 @@ export default function ContactPage() {
                     className="w-full rounded-xl border border-ink/10 bg-canvas px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-violet"
                   >
                     <option>Design graphique (logo, flyer, pack)</option>
-                    <option>Identité visuelle complète</option>
+                    <option>Pack événementiel (bâche, kakémono, badges)</option>
+                    <option>Visuels réseaux sociaux</option>
                     <option>Landing page / Site vitrine IA</option>
-                    <option>Supports événementiels (bâche, kakémono)</option>
                     <option>Maintenance web</option>
                   </select>
                 </div>

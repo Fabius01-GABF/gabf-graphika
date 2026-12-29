@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | GABF GRAPHIKA",
   },
   description:
-    "Fabius Gnedji — GABF GRAPHIKA conçoit des identités visuelles, flyers, affiches, packs graphiques et sites web assistés par l'IA depuis Abomey-Calavi, Bénin.",
+    "Fabius Gnedji — GABF GRAPHIKA conçoit des flyers, affiches, logos, packs graphiques et sites web assistés par l'IA depuis Abomey-Calavi, Bénin.",
   keywords: [
     "GABF GRAPHIKA",
     "Fabius Gnedji",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "GABF GRAPHIKA — Design graphique & création web IA",
     description:
-      "Des visuels qui marquent et des sites web qui convertissent — logo, flyers, identités visuelles et landing pages sur mesure.",
+      "Des visuels qui marquent et des sites web qui convertissent — logos, flyers, supports print et landing pages sur mesure.",
     locale: "fr_BJ",
     type: "website",
   },

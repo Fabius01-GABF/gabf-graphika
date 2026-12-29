@@ -116,7 +116,7 @@ export function HomeShowcase() {
               <p className="text-[15.5px] leading-relaxed text-ink-soft">
                 Par <strong className="font-semibold text-ink">{SITE.founder}</strong> —
                 des visuels qui marquent et des sites web qui convertissent :
-                logos, flyers, identités visuelles, landing pages et vitrines
+                logos, flyers, supports print, landing pages et vitrines
                 livrés en ligne.
               </p>
 

@@ -37,7 +37,7 @@ export default function ProjetsPage() {
           kicker={`Portfolio · ${GRAPHIC_WORKS.length} visuels & ${WEB_PROJECTS.length} sites`}
           title="Travaux"
           accent="réalisés."
-          subtitle="Flyers, affiches, identités visuelles, collections événementielles et plateformes web livrées en ligne."
+          subtitle="Flyers, affiches, logos, collections événementielles et plateformes web livrées en ligne."
         />
 
         {/* Filtres par catégorie (inspiration terminal-industries.com) */}
