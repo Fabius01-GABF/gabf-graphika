@@ -1,26 +1,269 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f4f3f7;
+  --canvas-pure: #faf9fc;
+  --surface: #ffffff;
+  --wash: #ece9f3;
+  --chip: #e9e6f0;
+  --line: rgba(30, 30, 38, 0.08);
+  --line-strong: rgba(30, 30, 38, 0.14);
+  --grid-line: rgba(30, 30, 38, 0.045);
+
+  --ink: #1e1e26;
+  --ink-soft: #3c3c48;
+  --muted: #6e6e7c;
+  --faint: #9c9ca8;
+
+  /* Direction couleur issue de l'image de référence : lavande & violet givré */
+  --violet-deep: #6d28d9;
+  --violet: #8b46f6;
+  --violet-bright: #a46bf9;
+  --lavender: #c299fd;
+  --lilac: #dfcbff;
+  --mist: #f1e9ff;
+  --font-inter: "Inter";
+  --font-geist-mono: "Geist Mono";
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-wash: var(--wash);
+  --color-chip: var(--chip);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-violet-deep: var(--violet-deep);
+  --color-violet: var(--violet);
+  --color-violet-bright: var(--violet-bright);
+  --color-lavender: var(--lavender);
+  --color-lilac: var(--lilac);
+  --color-mist: var(--mist);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Grille architecturale verticale (références : image jointe + terminal-industries.com) */
+.editorial-grid-lines {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+}
+
+@media (max-width: 768px) {
+  .editorial-grid-lines {
+    background-size: calc(100% / 3) 100%;
+  }
+}
+
+/* Dégradés typographiques */
+.text-ink-gradient {
+  background: linear-gradient(135deg, #1b1b22 0%, #444452 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-violet-gradient {
+  background: linear-gradient(115deg, #7c3aed 0%, #9b59ff 48%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Mosaïque de carreaux 3D en verre dépoli (signature de l'image jointe) */
+.frosted-tile {
+  position: relative;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(241, 233, 255, 0.42) 52%,
+    rgba(194, 153, 253, 0.24) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 22px rgba(139, 70, 246, 0.14),
+    0 8px 24px -16px rgba(109, 40, 217, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.frosted-tile-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(223, 203, 255, 0.78) 0%,
+    rgba(164, 107, 249, 0.56) 55%,
+    rgba(124, 58, 237, 0.5) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.72),
+    inset 0 -12px 26px rgba(109, 40, 217, 0.28),
+    0 12px 28px -14px rgba(109, 40, 217, 0.35);
+}
+
+/* Cadre galerie .mat inspiré d'adamperlis.com */
+.mat-frame {
+  background: linear-gradient(180deg, #eeebf5 0%, #e7e3f0 100%);
+  border: 1px solid rgba(30, 30, 38, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Bouton pilule split inspiré de gajone.dev */
+.pill-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.pill-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -12px rgba(124, 58, 237, 0.55);
+}
+
+.pill-cta .pill-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #8b46f6, #b782fc);
+  color: #ffffff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill-cta::before {
+  content: "";
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #7c3aed, #a46bf9);
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.pill-cta:hover::before {
+  transform: translateY(-50%) scale(14);
+}
+
+.pill-cta > span {
+  position: relative;
+  z-index: 2;
+}
+
+.pill-cta:hover .pill-badge {
+  transform: rotate(45deg);
+}
+
+/* Lien souligné glissant */
+.ghost-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding-bottom: 0.15rem;
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(rgba(30, 30, 38, 0.2), rgba(30, 30, 38, 0.2));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 1px, 100% 1px;
+  transition: background-size 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.ghost-link:hover {
+  color: var(--violet-deep);
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* Accordéon FAQ natif smooth */
+details.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 70, 246, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 70, 246, 0.52);
+}
+
+/* Marquee infini fluide */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  .pill-cta::before,
+  .pill-cta .pill-badge,
+  .ghost-link {
+    transition: none;
+  }
 }
