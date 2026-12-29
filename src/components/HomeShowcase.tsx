@@ -31,6 +31,7 @@ import { LightboxModal, LightboxPayload } from "@/components/LightboxModal";
 import { WebProjectModal } from "@/components/WebProjectModal";
 import { WebProjectsInteractive } from "@/components/WebProjectsInteractive";
 import { CreatorSpotlight } from "@/components/CreatorSpotlight";
+import { AdamPerlisManifesto } from "@/components/AdamPerlisManifesto";
 
 export function HomeShowcase() {
   const [showcaseTab, setShowcaseTab] = useState<"design" | "web">("design");
@@ -300,6 +301,11 @@ export function HomeShowcase() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════════════════════════════════════════════
+          MANIFESTE SCROLL-SCRUBBED + MARQUEE (adamperlis.com)
+         ══════════════════════════════════════════════════════ */}
+      <AdamPerlisManifesto />
 
       {/* ══════════════════════════════════════════════════════
           02 — DEUX MÉTIERS, UNE MÊME RÈGLE : SIMPLIFIER
