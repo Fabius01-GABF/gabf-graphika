@@ -790,6 +790,25 @@ export const WEB_PROJECTS: WebProject[] = [
       "Déploiement en ligne sur Vercel",
     ],
   },
+  {
+    id: "azur-dentaire",
+    index: "10",
+    title: "AZUR.DENTAIRE",
+    category: "Site web · Santé & implantologie",
+    url: "https://clinique-site.vercel.app/",
+    accent: "from-[#1560d4] via-[#4b8df8] to-[#dbeafe]",
+    previewImage: "/assets/sites/azur-dentaire.png",
+    summary:
+      "Site complet d'un cabinet dentaire moderne à Cotonou : 14 pages, scènes 3D WebGL interactives, prise de rendez-vous en ligne, comparateur Avant/Après et urgences prioritaires.",
+    features: [
+      "Intro Ripple-Effect avec vol du logo dans la pilule en verre",
+      "Arcade dentaire & implantologie en 3D WebGL (rotation continue)",
+      "Comparateur Avant/Après (nuancier A3 → B1) & galerie optique",
+      "Dock flottant global dépliable avec bouton Retour",
+      "Pages dédiées : Soins, 1ʳᵉ visite, Équipe, Urgence (112/118), Conseils, Entreprises",
+      "Prise de rendez-vous en 3 étapes & 100% responsive",
+    ],
+  },
 ];
 
 export const SERVICES = [
